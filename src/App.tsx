@@ -13,15 +13,10 @@ import Sharer                from './components/Sharer';
 import AboutModal            from './components/AboutModal';
 import MusicPlayer           from './components/MusicPlayer';
 import { screenshotAndCopy } from './lib/utils';
+import { current_year }      from './lib/year';
 import yellow_icons          from './images/yellow-icons-1.svg';
 
 const is_chrome = navigator.userAgent.match(/chrome|chromium|crios/i);
-
-const current_year = (() => {
-  const now = new Date();
-  if (now.getMonth() === 11) return now.getFullYear();
-  return now.getFullYear() - 1;
-})();
 
 const App = () => {
   // Basics

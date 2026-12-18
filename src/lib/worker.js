@@ -1,4 +1,5 @@
 import { SlippiGame } from "@slippi/slippi-js";
+import { current_year } from "./year";
 
 declare var FileReaderSync: any;
 declare var self: any;
@@ -6,7 +7,7 @@ declare var self: any;
 const invalidMetadata = metadata => {
   if (!metadata || !metadata.lastFrame) return true;
   if (metadata.lastFrame < 60*40) return true;
-  if (!metadata.startAt.startsWith('2025')) return true;
+  if (!metadata.startAt?.startsWith(String(current_year))) return true;
   if (Object.keys(metadata.players).length !== 2) return true;
   if (!metadata.players[0]?.names?.netplay) return true;
   if (!metadata.players[0]?.names?.code)    return true;
