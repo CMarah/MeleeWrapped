@@ -63,10 +63,11 @@ const SlpFilesProcessor: React.FC<SlpFilesProcessorProps> = ({
   }, [results, slp_files, setFullResults]);
 
   if (no_valid_games) {
-    return (<div className="flex flex-grow flex-col items-center justify-center" style={{width: '25em', height: '100%'}}>
-      <div style={{ margin: '2em 0', fontSize: '1.4em' }}>
-        I found no valid games from {current_year} in those files.
-      </div>
+    return (<div
+      className="flex flex-grow flex-col items-center justify-center"
+      style={{width: '25em', height: '100%', margin: '2em 0', fontSize: '1.4em'}}
+    >
+      I found no valid games from {current_year} in those files.
     </div>);
   }
 
